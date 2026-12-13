@@ -8,7 +8,7 @@ header:
   caption:
   actions:
     - label: "Contact Us"
-      url: "mailto:jdweiss@alumni.stanford.edu?cc=tonytam2@stanford.edu,skyscott@stanford.edu,ageorg2@stanford.edu"
+      url: "mailto:jdweiss@alumni.stanford.edu,sdclarke@stanford.edu?cc=tonytam2@stanford.edu,skyscott@stanford.edu,ageorg2@stanford.edu"
       target: _blank
       class: "btn btn--primary"
 ---
@@ -21,7 +21,7 @@ header:
     We designed all 3D-printed components in SolidWorks and Onshape. Open-loop motion control is driven by stepper motors and open-source control boards with Marlin firmware. Files and instructions for constructing and operating a Printess yourself can be found on <a href="https://github.com/weiss-jonathan/Printess-Low-Cost-3D-Printer" target="_blank">GitHub</a>. If you would like to instead purchase a fully assembled Printess, you may also do so <a href="https://printesstechnologies.com/" target="_blank">here</a>. Please note that Mark Skylar-Scott holds no financial stake in Printess, and we aim to continually maintain and improve this open-source project for the community.
 </p>
 <p>
-    Please <a href="mailto:jdweiss@alumni.stanford.edu?cc=tonytam2@stanford.edu,skyscott@stanford.edu,ageorg2@stanford.edu"; target="_blank">contact us</a> if you need assistance in building a Printess.
+    Please <a href="mailto:jdweiss@alumni.stanford.edu,sdclarke@stanford.edu?cc=tonytam2@stanford.edu,skyscott@stanford.edu,ageorg2@stanford.edu" target="_blank">contact us</a> if you need assistance in building a Printess.
 </p>
 
 <h2>Team</h2>
@@ -39,11 +39,15 @@ header:
         <p>Ph.D. in Health Science and Technology (HST)</p>
     </div>
     <div class="team-member">
+        <img src="{{ site.baseurl }}/img/SophieProfile.jpeg" alt="Member 2.5">
+        <h3>Sophie Clarke</h3>
+        <p>Ph.D. in Bioengineering</p>
+    </div>
+    <div class="team-member">
         <img src="{{ site.baseurl }}/img/TTprofile.jpeg" alt="Member 3">
         <h3>Tony Tam</h3>
         <p>Printess Technician</p>
     </div>
-
     <div class="team-member">
         <img src="{{ site.baseurl }}/img/FSprofile.jpg" alt="Member 4">
         <h3>Fredrik Solberg</h3>
@@ -54,32 +58,22 @@ header:
         <h3>Soham Sinha</h3>
         <p>Ph.D. in Bioengineering</p>
     </div>
-    <div class="team-member">
+    <div class="team-member team-member--bottom">
         <img src="{{ site.baseurl }}/img/AlexProfile.png" alt="Member 5.1">
         <h3>Alex Georgiou</h3>
         <p>M.S. in Mechanical Engineering<br>
            Founder of Printess Technologies
         </p>
-        
     </div>
-    <div class="team-member" style="grid-column: 1 / -1; justify-self: center;">
-        <img src="{{ site.baseurl }}/img/MASSprofile.jpg" alt="Member 6">
-        <h3>Mark Skylar-Scott</h3>
-    <p>Principal Investigator</p>
-</div>
-
-
-
-    <!-- <div class="team-member", >
+    <div class="team-member team-member--bottom">
         <img src="{{ site.baseurl }}/img/MASSprofile.jpg" alt="Member 6">
         <h3>Mark Skylar-Scott</h3>
         <p>Principal Investigator</p>
-    </div> -->
+    </div>
     <!-- Add more members as needed -->
 </div>
 
 <style>
-
 p, h1, h2, h3 {
     color: black;
 }
@@ -91,16 +85,31 @@ p, h1, h2, h3 {
 
 .team-section {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* Creates two equal columns */
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 5px; /* Space between team members */
     padding: 5px; /* Padding above and below the section */
 }
 
 .team-member {
-    
+    grid-column: span 2;
     text-align: center;
-    border-radius: 50%; /* Make it circular */
     margin-bottom: 50px;
+}
+
+.team-member--bottom {
+    grid-column: span 3;
+    max-width: 360px;
+    width: 100%;
+}
+
+.team-member--bottom:nth-of-type(7) {
+    justify-self: end;
+    margin-right: 30px;
+}
+
+.team-member--bottom:nth-of-type(8) {
+    justify-self: start;
+    margin-left: 30px;
 }
 
 .team-member img {
@@ -109,13 +118,32 @@ p, h1, h2, h3 {
     border-radius: 50%; /* Makes the image circular */
     object-fit: cover; /* Ensures the image covers the area without distortion */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Shadow for depth */
-    align-items: flex-start; /* Top-align items vertically */
+}
+
+.team-member h3 {
+    margin: 0.5em 0; /* Margin for the name */
 }
 
 @media (max-width: 768px) { /* For screens smaller than 768px */
+    .team-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .team-member,
+    .team-member--bottom,
+    .team-member--bottom:nth-of-type(7),
+    .team-member--bottom:nth-of-type(8) {
+        grid-column: span 1;
+        max-width: none;
+        justify-self: center;
+        margin-left: 0;
+        margin-right: 0;
+        margin-bottom: 24px;
+    }
+
     .team-member img {
-        width: 80px; /* Set a fixed width */
-        height: 80px; /* Set a fixed height */
+        width: 80px;
+        height: 80px;
     }
 
     .team-member h3 {
@@ -124,10 +152,6 @@ p, h1, h2, h3 {
 
     .team-member p {
         font-size: 0.6em;
-}
-}
-
-.team-member h3 {
-    margin: 0.5em 0; /* Margin for the name */
+    }
 }
 </style>
